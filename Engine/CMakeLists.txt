@@ -24,7 +24,7 @@ add_library(OldCatEngine STATIC
     src/Components/SpriteComponent.cpp
     src/Components/ColliderComponent.cpp
     src/Events/EventDispatcher.cpp
-)
+ "include/OldCat/Core/GameMode.h" "include/OldCat/Core/PlayerController.h" "include/OldCat/Core/SceneManager.h")
 
 target_include_directories(OldCatEngine
     PUBLIC

@@ -38,22 +38,8 @@ namespace OldCat
 		Input& input();
 		AssetManager& assetManager();
 
-		template<typename T, typename... Args> T& spawn(Args&&... args)
-		{
-			return m_world.spawn<T>(
-				std::forward<Args>(args)...
-			);
-		}
-
-		template<typename T, typename... Args>
-		T& addWidget(Args&&... args)
-		{
-			return m_ui.addWidget<T>(
-				std::forward<Args>(args)...
-			);
-		}
-
-		void destroy(Object& object);
+		World& world();
+		UI& ui();
 
 	private:
 		GameContext& m_context;

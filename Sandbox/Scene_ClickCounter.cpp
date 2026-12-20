@@ -20,7 +20,7 @@ Scene_ClickCounter::Scene_ClickCounter(OldCat::GameContext& gameContext) : OldCa
 
 void Scene_ClickCounter::onCreated()
 {
-	spawn<OldCat::SpriteObject>(
+	world().spawn<OldCat::SpriteObject>(
 		"Background",
 		context(),
 		Transform{ Vector2(0.0f, 0.0f) },
@@ -31,7 +31,7 @@ void Scene_ClickCounter::onCreated()
 		)
 	);
 
-	m_plant = &spawn<Plant>(
+	m_plant = &world().spawn<Plant>(
 		"Plant",
 		context(),
 		Transform{ Vector2(360.0f, 1024.0f) }
@@ -44,7 +44,7 @@ void Scene_ClickCounter::onCreated()
 		}
 	);
 
-	m_clicksText = &addWidget<OldCat::TextWidget>(
+	m_clicksText = &ui().addWidget<OldCat::TextWidget>(
 		Rect{ Vector2{32.0f, 32.0f}, Vector2{ 0.0f, 0.0f } },
 		OldCat::Text{ m_font, "Clicks: 0" }
 	);

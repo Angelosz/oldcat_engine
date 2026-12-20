@@ -30,11 +30,6 @@ namespace OldCat
 		m_world.flushDestroyedObjects();
 	}
 
-	void Scene::destroy(Object& object)
-	{
-		m_world.destroy(object);
-	}
-
 	void Scene::renderUI()
 	{
 		m_ui.render();
@@ -55,9 +50,18 @@ namespace OldCat
 		return m_context.input();
 	}
 
-
 	AssetManager& Scene::assetManager()
 	{
 		return m_context.assetManager();
+	}
+
+	World& Scene::world()
+	{
+		return m_world;
+	}
+
+	UI& Scene::ui()
+	{
+		return m_ui;
 	}
 }
